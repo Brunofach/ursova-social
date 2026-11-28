@@ -80,13 +80,13 @@ POSTS = [
          title="Dal preventivo alla fattura senza riscrivere niente",
          scenes=[
              dict(kind="hook", big=["QUANTE VOLTE", "RISCRIVI", "LO STESSO DATO?"], hl="", dur=2.8),
-             dict(kind="flow", steps=["PREVENTIVO", "ORDINE", "DDT", "FATTURA", "SDI"], sub="Lo inserisci una volta. Il resto segue.", dur=6.5),
+             dict(kind="flow", steps=["PREVENTIVO", "ORDINE", "DDT", "FATTURA", "INVIO"], sub="Lo inserisci una volta. Il resto segue.", dur=6.5),
              dict(kind="cta", dur=3.2),
          ],
          caption=("Preventivo, ordine, DDT, fattura elettronica: in molte aziende sono quattro programmi "
                   "(o quattro file) e la stessa riga viene riscritta ogni volta.\n\n"
                   "In un gestionale fatto bene il dato si inserisce una volta sola e passa da un documento all'altro, "
-                  "fino all'invio allo SDI.\n\n" + CTA_TXT),
+                  "fino all'invio della fattura elettronica.\n\n" + CTA_TXT),
          tags=TAGS_BASE + ["#fatturazioneelettronica", "#automazione"]),
 
     # ---------------- CAROSELLO 3 ----------------
@@ -175,19 +175,11 @@ POSTS = [
 
 
 # Dicembre: tolti per fare spazio ai progetti veri (restano di scorta per gennaio)
-SCORTA_IDS = {"2026-12-11-reel-flusso", "2026-12-14-car-checklist", "2026-12-21-reel-mentre-dormi"}
+SCORTA_IDS = set()
 SCORTA = [p for p in POSTS if p["id"] in SCORTA_IDS]
 POSTS = [p for p in POSTS if p["id"] not in SCORTA_IDS]
 
-# Progetti veri: in attesa degli screen
-POSTS += [
-    dict(id="2026-12-11-reel-dama-bianca", date="2026-12-11", type="reel", status="attesa_screen",
-         title="Progetto vero: Dama Bianca Student Residence (sito, prenotazioni, gestionale posti letto)"),
-    dict(id="2026-12-14-car-dama-bianca", date="2026-12-14", type="carousel", status="attesa_screen",
-         title="Caso Dama Bianca con screen da telefono e PC"),
-    dict(id="2026-12-21-reel-puntodivista", date="2026-12-21", type="reel", status="attesa_screen",
-         title="Progetto vero: il gestionale di PuntoDiVista"),
-]
+# Post sui progetti dei clienti (Dama Bianca, PuntoDiVista): saltati per ora, su richiesta di Bruno
 POSTS.sort(key=lambda p: p["date"])
 
 
@@ -196,6 +188,8 @@ VOCI = {
     "2026-12-02-reel-segnali": ["r1-s1.wav", "r1-s2.wav", "r1-s3.wav", "r1-s4.wav", "r1-s5.wav", "cta.wav"],
     "2026-12-07-reel-pronto-misura": ["r2-s1.wav", "r2-s2.wav", "r2-s3.wav", "r2-s4.wav", "cta.wav"],
     "2026-12-16-reel-excel-vs": ["r3-s1.wav", "r3-s2.wav", "r3-s3.wav", "r3-s4.wav", "cta.wav"],
+    "2026-12-11-reel-flusso": ["r4-s1.wav", "r4-s2.wav", "cta.wav"],
+    "2026-12-21-reel-mentre-dormi": ["r5-s1.wav", "r5-s2.wav", "r5-s3.wav", "r5-s4.wav", "cta.wav"],
 }
 for _p in POSTS:
     for _sc, _v in zip(_p.get("scenes", []), VOCI.get(_p["id"], [])):

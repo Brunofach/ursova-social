@@ -169,13 +169,13 @@ def scene_html(sc, idx, total, D=None):
                 f'<div style="font-size:60px;font-weight:700;line-height:1.22">{e(sc["right"])}</div></div></div>')
     elif k == "flow":
         boxes = "".join(
-            f'<div style="display:flex;align-items:center;gap:30px" {A(0.3+j*0.75,"left",0.4)}>'
+            f'<div style="display:flex;align-items:center;gap:30px" {A(round(0.05*D+j*0.11*D,2),"left",0.4)}>'
             f'<span class="num" style="width:96px;height:96px;font-size:56px;background:{YEL};color:{BLACK};flex:none">{j+1}</span>'
             f'<span class="big" style="font-size:86px">{e(st)}</span></div>'
-            + (f'<div style="width:8px;height:44px;background:{YEL};margin:8px 0 8px 44px" {A(0.6+j*0.75,"fade",0.3)}></div>' if j < len(sc["steps"]) - 1 else "")
+            + (f'<div style="width:8px;height:44px;background:{YEL};margin:8px 0 8px 44px" {A(round(0.05*D+j*0.11*D+0.3,2),"fade",0.3)}></div>' if j < len(sc["steps"]) - 1 else "")
             for j, st in enumerate(sc["steps"]))
         body = (f'<div style="position:absolute;left:{L}px;right:{L}px;top:380px">{boxes}'
-                f'<div class="sub" style="font-size:52px;margin-top:60px;color:#fff;font-weight:600" {A(4.4)}>{e(sc["sub"])}</div></div>')
+                f'<div class="sub" style="font-size:52px;margin-top:60px;color:#fff;font-weight:600" {A(round(D*0.62,2))}>{e(sc["sub"])}</div></div>')
     else:  # cta
         body = (f'<div style="position:absolute;left:{L}px;right:{L}px;top:560px">'
                 f'<div class="big" style="font-size:200px;letter-spacing:.06em" {A(0.05,"up",0.5)}>URSOVA</div>'

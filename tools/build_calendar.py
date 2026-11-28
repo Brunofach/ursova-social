@@ -28,9 +28,10 @@ for p in content.POSTS:
             e["cover"] = f"{RAW}/{p['id']}/cover.jpg"
         e["caption"] = p["caption"] + "\n\n" + " ".join(p["tags"])
     prev = old.get(p["id"], {})
-    for k in ("media_id", "published_at", "error"):
+    # i media già in calendario restano fissati al loro commit
+    for k in ("images", "video", "video_fallback", "cover", "media_id", "published_at", "error"):
         if k in prev: e[k] = prev[k]
-    if prev.get("status") == "pubblicato": e["status"] = "pubblicato"
+    if prev.get("status") in ("pubblicato", "errore"): e["status"] = prev["status"]
     posts.append(e)
 
 cal_path.write_text(json.dumps(dict(account="ursova.dev",

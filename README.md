@@ -84,11 +84,41 @@ Salva il post: ti servirà quando confronterai i preventivi.
 ```
 </details>
 
-### 2026-12-11 · Reel · 🟡 in attesa degli screen
-**Progetto vero: Dama Bianca Student Residence (sito, prenotazioni, gestionale posti letto)**
+### 2026-12-11 · Reel · 🟢 pronto
+**Dal preventivo alla fattura senza riscrivere niente**
 
-### 2026-12-14 · Carosello · 🟡 in attesa degli screen
-**Caso Dama Bianca con screen da telefono e PC**
+<img src="posts/2026-12-11-reel-flusso/cover.jpg" width="140"> [Guarda il Reel](posts/2026-12-11-reel-flusso/reel.mp4)
+
+<details><summary>Caption</summary>
+
+```
+Preventivo, ordine, DDT, fattura elettronica: in molte aziende sono quattro programmi (o quattro file) e la stessa riga viene riscritta ogni volta.
+
+In un gestionale fatto bene il dato si inserisce una volta sola e passa da un documento all'altro, fino all'invio della fattura elettronica.
+
+👉 Scrivici in DM o vai su ursova.it
+
+#gestionale #softwaregestionale #pmi #pmiitaliane #digitalizzazione #softwaresumisura #imprenditori #ursova #fatturazioneelettronica #automazione
+```
+</details>
+
+### 2026-12-14 · Carosello · 🟢 pronto
+**Checklist: prima di chiedere un gestionale**
+
+<img src="posts/2026-12-14-car-checklist/01.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/02.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/03.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/04.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/05.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/06.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/07.jpg" width="140"> <img src="posts/2026-12-14-car-checklist/08.jpg" width="140">
+
+<details><summary>Caption</summary>
+
+```
+Più arrivi preparato, più il preventivo è preciso (e meno sorprese ci sono dopo). ✅
+
+Ecco i 6 punti da preparare prima di chiedere un gestionale. Salva il post e portalo alla prossima riunione.
+
+👉 Scrivici in DM o vai su ursova.it
+
+#gestionale #softwaregestionale #pmi #pmiitaliane #digitalizzazione #softwaresumisura #imprenditori #ursova #checklist #organizzazioneaziendale
+```
+</details>
 
 ### 2026-12-16 · Reel · 🟢 pronto
 **Excel contro gestionale**
@@ -130,8 +160,25 @@ Se in azienda usate ancora Excel e carta per gestire ordini, magazzino o documen
 ```
 </details>
 
-### 2026-12-21 · Reel · 🟡 in attesa degli screen
-**Progetto vero: il gestionale di PuntoDiVista**
+### 2026-12-21 · Reel · 🟢 pronto
+**3 cose che un gestionale fa mentre dormi**
+
+<img src="posts/2026-12-21-reel-mentre-dormi/cover.jpg" width="140"> [Guarda il Reel](posts/2026-12-21-reel-mentre-dormi/reel.mp4)
+
+<details><summary>Caption</summary>
+
+```
+Il lavoro ripetitivo non dovrebbe farlo una persona. 🌙
+
+Avvisi sulle scadenze, riordini sotto scorta, report pronti il lunedì mattina: sono cose che un gestionale su misura può fare da solo, tutti i giorni.
+
+Quale ti farebbe risparmiare più tempo?
+
+👉 Scrivici in DM o vai su ursova.it
+
+#gestionale #softwaregestionale #pmi #pmiitaliane #digitalizzazione #softwaresumisura #imprenditori #ursova #automazione #produttività
+```
+</details>
 
 ### 2026-12-23 · Carosello · 🟢 pronto
 **Propositi 2027 per la tua azienda**

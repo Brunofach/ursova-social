@@ -130,7 +130,8 @@ def reel_cubes(pattern, size, right, bottom):
     return (f'<div class="cubes" style="right:{right}px;bottom:{bottom}px;grid-template-columns:repeat({cols},{size}px)">{cells}</div>')
 
 
-def scene_html(sc, idx, total):
+def scene_html(sc, idx, total, D=None):
+    D = D or sc["dur"]
     L = 90  # margine
     top = (f'<div style="position:absolute;top:150px;left:{L}px;right:{L}px;display:flex;justify-content:space-between;align-items:center">'
            f'<span class="brand" style="font-size:40px" {A(0,"fade",0.3)}>URSOVA</span>'
@@ -140,7 +141,7 @@ def scene_html(sc, idx, total):
     k = sc["kind"]
     if k == "hook":
         big = "".join(f'<span class="ln" {A(0.1+j*0.14)}>{e(x)}</span>' for j, x in enumerate(sc["big"]))
-        hl = (f'<div style="margin-top:46px;display:inline-block;background:{YEL};color:{BLACK};padding:18px 26px" {A(0.55,"wipe",0.5)}>'
+        hl = (f'<div style="margin-top:46px;display:inline-block;background:{YEL};color:{BLACK};padding:18px 26px" {A(round(D*0.45,2),"wipe",0.5)}>'
               f'<span class="big" style="font-size:76px">{e(sc["hl"])}</span></div>') if sc.get("hl") else ""
         body = (f'<div style="position:absolute;left:{L}px;right:{L}px;top:560px">'
                 f'<div class="big" style="font-size:150px">{big}</div>{hl}</div>' + reel_cubes("..#/.##/###", 54, 160, 470))
@@ -152,18 +153,18 @@ def scene_html(sc, idx, total):
         body = (f'<div style="position:absolute;left:{L}px;right:{L}px;top:520px">'
                 f'<span class="num" style="width:170px;height:170px;font-size:110px;background:{YEL};color:{BLACK}" {A(0,"pop",0.35)}>{e(sc["n"])}</span>'
                 f'<div class="big" style="font-size:{sz}px;margin-top:64px">{big}</div>{code}'
-                f'<div style="width:140px;height:12px;background:{YEL};margin:50px 0 40px" {A(0.75,"wipe",0.4)}></div>'
-                f'<div class="sub" style="font-size:50px;color:#d6d6d6;max-width:820px" {A(0.9)}>{e(sc["sub"])}</div></div>')
+                f'<div style="width:140px;height:12px;background:{YEL};margin:50px 0 40px" {A(round(D*0.35,2),"wipe",0.4)}></div>'
+                f'<div class="sub" style="font-size:50px;color:#d6d6d6;max-width:820px" {A(round(D*0.42,2))}>{e(sc["sub"])}</div></div>')
     elif k == "vs":
         lt, rt = sc.get("lt", "PRONTO"), sc.get("rt", "SU MISURA")
         body = (f'<div style="position:absolute;left:{L}px;right:{L}px;top:520px">'
                 f'<div style="display:flex;align-items:center;gap:26px" {A(0,"left",0.4)}>'
                 f'<span class="num" style="width:110px;height:110px;font-size:68px;background:{YEL};color:{BLACK}">{e(sc["n"])}</span>'
                 f'<span class="big" style="font-size:92px">{e(sc["head"])}</span></div>'
-                f'<div style="margin-top:60px;background:#1a1a1a;border:2px solid #333;padding:44px 46px" {A(0.35)}>'
+                f'<div style="margin-top:60px;background:#1a1a1a;border:2px solid #333;padding:44px 46px" {A(round(D*0.22,2))}>'
                 f'<div class="mono" style="font-size:30px;color:#8a8a8a;margin-bottom:20px">{e(lt)}</div>'
                 f'<div style="font-size:56px;font-weight:600;color:#bdbdbd;line-height:1.25">{e(sc["left"])}</div></div>'
-                f'<div style="margin-top:30px;background:{YEL};color:{BLACK};padding:44px 46px" {A(1.1)}>'
+                f'<div style="margin-top:30px;background:{YEL};color:{BLACK};padding:44px 46px" {A(round(D*0.52,2))}>'
                 f'<div class="mono" style="font-size:30px;font-weight:700;margin-bottom:20px">{e(rt)}</div>'
                 f'<div style="font-size:60px;font-weight:700;line-height:1.22">{e(sc["right"])}</div></div></div>')
     elif k == "flow":
@@ -204,6 +205,25 @@ def encode_scene(page, html_path, dur, out_mp4):
     tmp.rename(out_mp4)
 
 
+def audio_len(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                                capture_output=True, text=True, check=True).stdout)
+
+
+def build_voice(voices, durs, out):
+    """Una traccia: ogni frase parte 0,15 s dopo l'inizio della sua scena e la scena dura quanto la frase più il margine."""
+    ins, flt = [], []
+    for k, (v, D) in enumerate(zip(voices, durs)):
+        if v:
+            ins += ["-i", str(v)]
+            flt.append(f"[{len(ins)//2-1}:a]aresample=48000,aformat=channel_layouts=mono,adelay=150,apad,atrim=0:{D}[a{k}]")
+        else:
+            flt.append(f"anullsrc=r=48000:cl=mono,atrim=0:{D}[a{k}]")
+    flt.append("".join(f"[a{k}]" for k in range(len(durs))) + f"concat=n={len(durs)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[out]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(flt), "-map", "[out]",
+                    "-c:a", "aac", "-b:a", "160k", "-ar", "48000", str(out)], check=True)
+
+
 def main():
     sys.path.insert(0, str(BASE))
     import content
@@ -226,15 +246,27 @@ def main():
             else:
                 pg = br.new_page(viewport={"width": 1080, "height": 1920})
                 parts = []
+                durs, voices = [], []
                 for i, sc in enumerate(p["scenes"], 1):
-                    hp = work / f'{p["id"]}-s{i}.html'; hp.write_text(scene_html(sc, i, len(p["scenes"])))
+                    vo = BASE / "voice" / sc["voice"] if sc.get("voice") else None
+                    D = round(audio_len(vo) + 0.15 + 0.45, 2) if vo else sc["dur"]
+                    durs.append(D); voices.append(vo)
+                    hp = work / f'{p["id"]}-s{i}.html'; hp.write_text(scene_html(sc, i, len(p["scenes"]), D))
                     mp = work / f'{p["id"]}-s{i}.mp4'
-                    encode_scene(pg, hp, sc["dur"], mp); parts.append(mp)
+                    encode_scene(pg, hp, D, mp); parts.append(mp)
                 lst = work / f'{p["id"]}.txt'; lst.write_text("".join(f"file '{m}'\n" for m in parts))
                 final = d / "reel.mp4"; tmp = d / "reel.part.mp4"
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                                 "-c", "copy", "-movflags", "+faststart", str(tmp)], check=True)
-                tmp.rename(final)
+                if any(voices):
+                    aud = work / f'{p["id"]}-voce.m4a'
+                    build_voice(voices, durs, aud)
+                    mux = d / "reel.mux.mp4"
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-i", str(aud), "-map", "0:v", "-map", "1:a",
+                                    "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart", str(mux)], check=True)
+                    tmp.unlink(); mux.rename(final)
+                else:
+                    tmp.rename(final)
                 # copertina: frame finale della prima scena
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.6", "-i", str(parts[0]),
                                 "-frames:v", "1", "-q:v", "2", str(d / "cover.jpg")], check=True)

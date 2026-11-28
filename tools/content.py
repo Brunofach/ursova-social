@@ -45,7 +45,7 @@ POSTS = [
     dict(id="2026-12-07-reel-pronto-misura", date="2026-12-07", type="reel",
          title="Gestionale pronto o su misura? 3 differenze",
          scenes=[
-             dict(kind="hook", big=["GESTIONALE PRONTO", "O SU MISURA?"], hl="3 DIFFERENZE IN 15 SECONDI.", dur=3.0),
+             dict(kind="hook", big=["GESTIONALE PRONTO", "O SU MISURA?"], hl="ECCO 3 DIFFERENZE.", dur=3.0),
              dict(kind="vs", n="01", head="CHI SI ADATTA", left="Tu ti adatti al programma.", right="Il programma si adatta a te.", dur=3.6),
              dict(kind="vs", n="02", head="FUNZIONI", left="Uguali per tutti i clienti.", right="Costruite su come lavori tu.", dur=3.6),
              dict(kind="vs", n="03", head="PREZZO", left="Spesso un canone per ogni utente.", right="Con Ursova: prezzo fisso, deciso prima.", dur=3.8),
@@ -111,7 +111,7 @@ POSTS = [
     dict(id="2026-12-16-reel-excel-vs", date="2026-12-16", type="reel",
          title="Excel contro gestionale",
          scenes=[
-             dict(kind="hook", big=["EXCEL", "CONTRO", "GESTIONALE"], hl="", dur=2.6),
+             dict(kind="hook", big=["EXCEL", "CONTRO", "GESTIONALE"], hl="CHI VINCE?", dur=2.6),
              dict(kind="vs", n="01", head="SCORTE", left="Le conti a mano a fine settimana.", right="Aggiornate a ogni movimento.", lt="EXCEL", rt="GESTIONALE", dur=3.6),
              dict(kind="vs", n="02", head="ORDINI", left="Copiati dalle email.", right="Inseriti una volta sola.", lt="EXCEL", rt="GESTIONALE", dur=3.6),
              dict(kind="vs", n="03", head="REPORT", left="Mezza giornata a fine mese.", right="Pronti quando li apri.", lt="EXCEL", rt="GESTIONALE", dur=3.6),
@@ -189,3 +189,14 @@ POSTS += [
          title="Progetto vero: il gestionale di PuntoDiVista"),
 ]
 POSTS.sort(key=lambda p: p["date"])
+
+
+# Voce (Giancarlo, Cartesia via Speko): un file per scena in tools/voice
+VOCI = {
+    "2026-12-02-reel-segnali": ["r1-s1.wav", "r1-s2.wav", "r1-s3.wav", "r1-s4.wav", "r1-s5.wav", "cta.wav"],
+    "2026-12-07-reel-pronto-misura": ["r2-s1.wav", "r2-s2.wav", "r2-s3.wav", "r2-s4.wav", "cta.wav"],
+    "2026-12-16-reel-excel-vs": ["r3-s1.wav", "r3-s2.wav", "r3-s3.wav", "r3-s4.wav", "cta.wav"],
+}
+for _p in POSTS:
+    for _sc, _v in zip(_p.get("scenes", []), VOCI.get(_p["id"], [])):
+        _sc["voice"] = _v

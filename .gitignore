@@ -1,0 +1,4 @@
+tools/work/
+tools/out/
+node_modules/
+__pycache__/

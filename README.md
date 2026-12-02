@@ -4,7 +4,7 @@ Post di @ursova.dev. Pubblicazione automatica lunedì, mercoledì e venerdì all
 
 ## 2026-12
 
-### 2026-12-02 · Reel · 🟢 pronto
+### 2026-12-02 · Reel · ✅ pubblicato
 **Se in ufficio succede questo, ti serve un gestionale**
 
 <img src="posts/2026-12-02-reel-segnali/cover.jpg" width="140"> [Guarda il Reel](posts/2026-12-02-reel-segnali/reel.mp4)
